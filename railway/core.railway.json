@@ -1,0 +1,14 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "railway/core.Dockerfile",
+    "watchPatterns": ["apps/ocpp-server/**", "packages/**", "railway/core.*", "railway/start-core.sh", "railway/websocket-servers.json", "pnpm-lock.yaml"]
+  },
+  "deploy": {
+    "healthcheckPath": "/health/ready",
+    "healthcheckTimeout": 300,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}
