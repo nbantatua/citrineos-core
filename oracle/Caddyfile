@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the CitrineOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# TLS certificates come from Let's Encrypt automatically. Each name below must resolve
+# to the VM's public IP before the first start, or issuance fails and is retried.
+
+{
+	email {$ACME_EMAIL}
+}
+
+(proxy_defaults) {
+	# Charging stations hold their WebSocket open indefinitely. Without a delay, a
+	# config reload drops every station at once.
+	stream_close_delay 5m
+}
+
+ui.{$BASE_DOMAIN} {
+	reverse_proxy operator-ui:3000
+}
+
+api.{$BASE_DOMAIN} {
+	reverse_proxy citrine:8080
+}
+
+hasura.{$BASE_DOMAIN} {
+	reverse_proxy graphql-engine:8080 {
+		import proxy_defaults
+	}
+}
+
+# Security profile 1 (HTTP basic auth over wss). Stations connect to
+# wss://ocpp.<BASE_DOMAIN>/<stationId>.
+ocpp.{$BASE_DOMAIN} {
+	reverse_proxy citrine:8082 {
+		import proxy_defaults
+	}
+}
+
+# Security profile 0: no authentication, unknown stations accepted. For trying a
+# simulator only; anyone who finds the name can register a station.
+# ocpp-open.{$BASE_DOMAIN} {
+# 	reverse_proxy citrine:8081 {
+# 		import proxy_defaults
+# 	}
+# }
