@@ -16,9 +16,10 @@ shape.
 
 ## Sizing
 
-Measured on x86 with the same images: about 800 MiB steady for the whole stack, with Hasura peaking around
-700 MiB on its own while it applies metadata. The free Ampere allowance (2 OCPU / 12 GB on free-tier accounts
-since June 2026, 4 / 24 on pay-as-you-go) has ample room; the build is what takes time on 2 cores.
+Measured on x86 with this compose file, idle with one station: about 1.2 GiB in total (core 470 MiB, Hasura
+330, RabbitMQ 185, Postgres 115, UI 105, Caddy 17), and Hasura briefly reaches ~700 MiB on its own while it
+applies metadata. The free Ampere allowance (2 OCPU / 12 GB on free-tier accounts since June 2026, 4 / 24 on
+pay-as-you-go) has ample room; the build is what takes time on 2 cores.
 
 ## 1. Create the VM
 
